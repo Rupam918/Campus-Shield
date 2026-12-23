@@ -1,0 +1,7 @@
+{
+  "api_url": "http://localhost:8000",
+  "api_key": "collector-dev-key",
+  "poll_seconds": 5,
+  "directory": "./test_dir",
+  "user": "rahul.cse"
+}

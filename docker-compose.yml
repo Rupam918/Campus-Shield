@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: campus, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-campus}", POSTGRES_DB: campusshield }
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U campus"], interval: 3s, retries: 20 }
+  backend:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    env_file: .env
+    environment:
+      USE_SQLITE: "0"
+      DATABASE_URL: postgresql+psycopg2://campus:${POSTGRES_PASSWORD:-campus}@db:5432/campusshield
+      MODEL_DIR: /models
+      FRONTEND_DIST: /nonexistent
+    volumes: [models:/models]
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["8000:8000"]
+  frontend:
+    build: { context: ., dockerfile: frontend/Dockerfile }
+    depends_on: [backend]
+    ports: ["8080:80"]
+volumes: { pgdata: {}, models: {} }

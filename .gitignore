@@ -1,0 +1,8 @@
+.env
+node_modules/
+dist/
+__pycache__/
+*.pyc
+backend/campusshield.db*
+backend/models/
+.pytest_cache/

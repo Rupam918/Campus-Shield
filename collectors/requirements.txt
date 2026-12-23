@@ -1,0 +1,2 @@
+watchdog>=4.0
+# windows_monitor.py uses the built-in wevtutil.exe (no pywin32 needed); pywin32 is optional
