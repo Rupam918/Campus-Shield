@@ -1,5 +1,5 @@
 """First-run bootstrap: schema, demo accounts, rules, synthetic campus population + 14 days of history, model training."""
-import random, time, threading
+import os, random, time, threading
 from datetime import datetime, timedelta
 from sqlalchemy.orm import Session
 from . import ml, simulation as sim
@@ -10,7 +10,8 @@ from .security import hash_pw
 from .engine import seed_rules, bulk_insert_events, audit, reset_caches, ingest, EventIn, score_user, window_events
 from .timeutil import utcnow
 
-DEMO_ACCOUNTS = [("admin", "Admin@123", "admin"), ("analyst", "Analyst@123", "analyst"), ("viewer", "Viewer@123", "viewer")]
+# Set ADMIN_PASSWORD on public deployments; the default is for local demos only.
+DEMO_ACCOUNTS = [("admin", os.getenv("ADMIN_PASSWORD") or "Admin@123", "admin"), ("analyst", "Analyst@123", "analyst"), ("viewer", "Viewer@123", "viewer")]
 
 def init_db():
     Base.metadata.create_all(engine)

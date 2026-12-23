@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { api } from "../lib/api";
 import { useStore } from "../lib/store";
 
-const DEMO = [["admin", "Admin@123", "full control"], ["analyst", "Analyst@123", "investigate & export"], ["viewer", "Viewer@123", "read-only"]];
+const DEMO = [["analyst", "Analyst@123", "investigate & export"], ["viewer", "Viewer@123", "read-only"]];
 export default function Login() {
   const nav = useNavigate(); const setAuth = useStore((s) => s.setAuth);
   const [u, setU] = useState("analyst"); const [p, setP] = useState("Analyst@123"); const [err, setErr] = useState(""); const [busy, setBusy] = useState(false);
